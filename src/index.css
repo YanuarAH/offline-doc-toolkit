@@ -76,6 +76,13 @@
   }
 }
 
+@media (max-width: 767px) {
+  body {
+    background-image: none;
+    background-attachment: scroll;
+  }
+}
+
 @layer components {
   .panel {
     @apply rounded-2xl border border-white/[0.065] bg-ink-900/85;

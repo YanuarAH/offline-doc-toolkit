@@ -10,8 +10,13 @@ import {
 import { Sidebar } from './components/Sidebar'
 import { MODULES, getModule, type ModuleId } from './lib/modules'
 import { Watermarker } from './modules/Watermarker'
-import { BatchCompressor } from './modules/BatchCompressor'
 import { cn } from './lib/format'
+
+const BatchCompressor = lazy(() =>
+  import('./modules/BatchCompressor').then((module) => ({
+    default: module.BatchCompressor,
+  })),
+)
 
 const PdfStudio = lazy(() =>
   import('./modules/PdfStudio').then((module) => ({ default: module.PdfStudio })),
@@ -144,7 +149,7 @@ export default function App() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-white/[0.055] bg-ink-950/85 backdrop-blur-xl lg:hidden">
+        <header className="sticky top-0 z-30 border-b border-white/[0.055] bg-ink-950/95 lg:hidden">
           <div className="flex h-14 items-center gap-3 px-4">
             <button
               type="button"

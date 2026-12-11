@@ -392,11 +392,11 @@ export function Watermarker() {
                   if (file) void handleIncomingFile(file)
                 }}
               >
-                {(openPicker) => (
+                {(openUploadPicker) => (
                   <button
                     type="button"
                     className="btn-ghost !px-2.5 !py-2 !text-[11px]"
-                    onClick={openPicker}
+                    onClick={openUploadPicker}
                     disabled={loading}
                   >
                     <Upload size={12} />

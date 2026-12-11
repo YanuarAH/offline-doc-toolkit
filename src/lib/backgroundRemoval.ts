@@ -75,15 +75,37 @@ export function checkSupport(): string | null {
 async function readSizeWithBitmap(
   file: File,
 ): Promise<{ width: number; height: number } | null> {
-  if (typeof createImageBitmap !== 'function') return null
-  try {
-    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
-    const size = { width: bitmap.width, height: bitmap.height }
-    bitmap.close()
-    return size
-  } catch {
-    return null
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
+      const size = { width: bitmap.width, height: bitmap.height }
+      bitmap.close()
+      if (size.width > 0 && size.height > 0) return size
+    } catch {
+      // Firefox may decode the same camera file through an image element only.
+    }
   }
+
+  const url = URL.createObjectURL(file)
+  const image = new Image()
+
+  return new Promise((resolve) => {
+    const finish = (size: { width: number; height: number } | null) => {
+      image.onload = null
+      image.onerror = null
+      image.removeAttribute('src')
+      URL.revokeObjectURL(url)
+      resolve(size)
+    }
+
+    image.onload = () => {
+      const width = image.naturalWidth || image.width
+      const height = image.naturalHeight || image.height
+      finish(width > 0 && height > 0 ? { width, height } : null)
+    }
+    image.onerror = () => finish(null)
+    image.src = url
+  })
 }
 
 /**

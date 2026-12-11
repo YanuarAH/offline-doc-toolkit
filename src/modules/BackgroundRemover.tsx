@@ -326,7 +326,7 @@ export function BackgroundRemover() {
               <Dropzone
                 stretch={false}
                 icon={ScanLine}
-                actionLabel="Pilih sumber gambar"
+                actionLabel="Pilih dari perangkat"
                 accept={ACCEPT_ATTRIBUTE}
                 onFiles={(files) => {
                   const file = files[0]
@@ -727,11 +727,11 @@ export function BackgroundRemover() {
                     if (file) void pickFile(file)
                   }}
                 >
-                  {(openPicker) => (
+                  {(openUploadPicker) => (
                     <button
                       type="button"
                       className="btn-ghost !px-3 !py-2 !text-[11.5px]"
-                      onClick={openPicker}
+                      onClick={openUploadPicker}
                       disabled={busy || downloading}
                     >
                       <ImagePlus size={13} />
@@ -862,11 +862,11 @@ export function BackgroundRemover() {
                   if (file) void pickFile(file)
                 }}
               >
-                {(openPicker) => (
+                {(openUploadPicker) => (
                   <button
                     type="button"
                     className="btn-ghost !px-3 !py-2 !text-[11.5px]"
-                    onClick={openPicker}
+                    onClick={openUploadPicker}
                     disabled={busy}
                   >
                     <ImagePlus size={13} />

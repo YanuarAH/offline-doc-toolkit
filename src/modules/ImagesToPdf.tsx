@@ -419,11 +419,11 @@ export function ImagesToPdf() {
               </span>
 
               <ImageSourcePicker multiple disabled={busy} onFiles={(files) => void addFiles(files)}>
-                {(openPicker) => (
+                {(openUploadPicker) => (
                   <button
                     type="button"
                     className="chip ml-auto"
-                    onClick={openPicker}
+                    onClick={openUploadPicker}
                     disabled={busy}
                   >
                     <Plus size={11} />

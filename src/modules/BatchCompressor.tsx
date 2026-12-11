@@ -400,11 +400,11 @@ export function BatchCompressor() {
           </div>
           <div className="flex items-center gap-1.5">
             <ImageSourcePicker multiple disabled={busy} onFiles={addFiles}>
-              {(openPicker) => (
+              {(openUploadPicker) => (
                 <button
                   type="button"
                   className="btn-ghost !py-1.5 !text-[11px]"
-                  onClick={openPicker}
+                  onClick={openUploadPicker}
                   disabled={busy}
                 >
                   <Plus size={12} />

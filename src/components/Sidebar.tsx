@@ -123,7 +123,7 @@ export function Sidebar({ active, onSelect, mobileOpen, onClose }: SidebarProps)
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="animate-fade-in absolute inset-0 bg-black/65 backdrop-blur-sm"
+            className="animate-fade-in absolute inset-0 bg-black/70"
             onClick={onClose}
             aria-hidden
           />

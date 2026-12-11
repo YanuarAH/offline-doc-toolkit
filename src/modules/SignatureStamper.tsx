@@ -911,11 +911,11 @@ export function SignatureStamper() {
                         if (file) void handleSignatureFile(file)
                       }}
                     >
-                      {(openPicker) => (
+                      {(openUploadPicker) => (
                         <button
                           type="button"
                           className="btn-ghost !px-2 !py-1 !text-[9.5px]"
-                          onClick={openPicker}
+                          onClick={openUploadPicker}
                           disabled={busy}
                         >
                           Ganti

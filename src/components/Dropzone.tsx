@@ -1,5 +1,5 @@
 import { useRef, useState, type DragEvent, type KeyboardEvent } from 'react'
-import { ImagePlus, Loader2, UploadCloud, type LucideIcon } from 'lucide-react'
+import { Camera, ImagePlus, Loader2, UploadCloud, type LucideIcon } from 'lucide-react'
 import { cn } from '../lib/format'
 import { ImageSourcePicker } from './ImageSourcePicker'
 
@@ -35,7 +35,7 @@ export function Dropzone({
   const [dragging, setDragging] = useState(false)
   const Icon = icon ?? UploadCloud
   const imagePicker = accept.toLowerCase().includes('image/')
-  const pickerActionLabel = actionLabel ?? (imagePicker ? 'Pilih sumber gambar' : 'Pilih file')
+  const pickerActionLabel = actionLabel ?? (imagePicker ? 'Pilih dari perangkat' : 'Pilih file')
 
   const handleDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault()
@@ -68,16 +68,16 @@ export function Dropzone({
       disabled={busy}
       onFiles={(files) => onFiles(multiple ? files : files.slice(0, 1))}
     >
-    {(openPicker) => (
+    {(openUploadPicker, openCameraPicker) => (
     <div
-      role="button"
-      tabIndex={0}
+      role={imagePicker ? 'group' : 'button'}
+      tabIndex={imagePicker ? undefined : 0}
       aria-label={title}
       aria-busy={busy}
-      onClick={imagePicker ? openPicker : () => {
+      onClick={!imagePicker ? () => {
         if (!busy) inputRef.current?.click()
-      }}
-      onKeyDown={(event) => handleKeyDown(event, openPicker)}
+      } : undefined}
+      onKeyDown={!imagePicker ? (event) => handleKeyDown(event, openUploadPicker) : undefined}
       onDragEnter={(event) => {
         event.preventDefault()
         dragDepth.current += 1
@@ -146,7 +146,28 @@ export function Dropzone({
         {!compact ? <p className="pt-1 font-mono text-[9.5px] text-ink-500">{hint}</p> : null}
       </div>
 
-      {!compact ? (
+      {!compact ? imagePicker ? (
+        <div className="relative mt-1 flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            className="btn-ghost !border-accent/25 !bg-accent/[0.08] !px-3.5 !py-2 !text-[11.5px] !text-accent hover:!border-accent/40 hover:!bg-accent/[0.12]"
+            onClick={openUploadPicker}
+            disabled={busy}
+          >
+            <ImagePlus size={13} />
+            {pickerActionLabel}
+          </button>
+          <button
+            type="button"
+            className="btn-ghost !px-3.5 !py-2 !text-[11.5px]"
+            onClick={openCameraPicker}
+            disabled={busy}
+          >
+            <Camera size={13} />
+            Ambil foto
+          </button>
+        </div>
+      ) : (
         <span className="relative mt-1 inline-flex items-center gap-2 rounded-xl border border-accent/25 bg-accent/[0.08] px-3.5 py-2 text-[11.5px] font-semibold text-accent transition group-hover:border-accent/40 group-hover:bg-accent/[0.12]">
           <ImagePlus size={13} />
           {pickerActionLabel}
